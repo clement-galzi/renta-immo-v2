@@ -54,24 +54,28 @@ def calculate_total_cost(mensualite, duree_annees):
     return mensualite * duree_annees * 12
 
 
-def calculate_loan_details(prix_achat, taux_interet, duree_pret):
+def calculate_loan_details(prix_achat, cout_renovation, taux_interet, duree_pret):
     """
-    Calcule tous les détails du prêt (financement à 100%).
+    Calcule tous les détails du prêt (financement à 100% incluant rénovations).
     
     Args:
         prix_achat (float): Prix d'achat du bien (€)
+        cout_renovation (float): Coût des rénovations (€)
         taux_interet (float): Taux d'intérêt annuel (%)
         duree_pret (int): Durée du prêt en années
         
     Returns:
         dict: Dictionnaire contenant les détails du prêt
     """
-    mensualite = calculate_monthly_payment(prix_achat, taux_interet, duree_pret)
+    capital_total = prix_achat + cout_renovation
+    mensualite = calculate_monthly_payment(capital_total, taux_interet, duree_pret)
     cout_total = calculate_total_cost(mensualite, duree_pret)
-    cout_credit = cout_total - prix_achat
+    cout_credit = cout_total - capital_total
     
     return {
-        'capital_emprunte': prix_achat,
+        'prix_achat': prix_achat,
+        'cout_renovation': cout_renovation,
+        'capital_emprunte': capital_total,
         'mensualite': mensualite,
         'cout_total': cout_total,
         'cout_credit': cout_credit,

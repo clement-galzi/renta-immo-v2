@@ -14,6 +14,9 @@ def display_loan_details(loan_details):
     print("\n" + "="*60)
     print("  💰 DÉTAILS DU PRÊT (Financement 100%)")
     print("="*60)
+    print(f"Prix d'achat         : {loan_details['prix_achat']:,.2f} €")
+    print(f"Coût rénovation      : {loan_details['cout_renovation']:,.2f} €")
+    print("-" * 60)
     print(f"Capital emprunté     : {loan_details['capital_emprunte']:,.2f} €")
     print(f"Mensualité           : {loan_details['mensualite']:,.2f} €")
     print(f"Nombre de mensualités: {loan_details['nombre_mensualites']}")
@@ -72,6 +75,11 @@ def display_profitability_analysis(analysis):
     print(f"💰 Cash-flow mensuel           : {analysis['cash_flow']:,.2f} €")
     print(f"📊 Taux de couverture          : {analysis['taux_couverture']:.1f}%")
     
+    # Loyer minimal TOUJOURS affiché
+    print("\n" + "🟢"*60)
+    print(f"\n🎯 LOYER MINIMAL POUR CASHFLOW POSITIF : {analysis['loyer_minimum']:,.2f} €/mois")
+    print("\n" + "🟢"*60)
+    
     print("\n" + "-"*60)
     
     if analysis['auto_finance']:
@@ -81,8 +89,9 @@ def display_profitability_analysis(analysis):
         print("\n❌ INVESTISSEMENT NON AUTO-FINANCÉ")
         deficit = abs(analysis['cash_flow'])
         print(f"   Déficit mensuel : {deficit:,.2f} €")
-        print(f"   Loyer minimum requis : {analysis['loyer_minimum']:,.2f} €/mois")
-        print(f"   (actuellement : {analysis['loyer_minimum'] - analysis['cash_flow']:,.2f} €/mois)")
+        loyer_actuel = analysis['loyer_minimum'] - analysis['cash_flow']
+        print(f"   Loyer actuel : {loyer_actuel:,.2f} €/mois")
+        print(f"   Il manque {deficit:,.2f} €/mois pour atteindre l'équilibre")
     
     print("="*60)
 

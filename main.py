@@ -32,9 +32,10 @@ def main():
         # Étape 2 : Affichage du récapitulatif
         display_property_summary(property_data)
         
-        # Étape 3 : Calcul du prêt (financement à 100%)
+        # Étape 3 : Calcul du prêt (financement à 100% incluant rénovations)
         loan_details = calculate_loan_details(
             property_data['prix_achat'],
+            property_data['cout_renovation'],
             property_data['taux_interet'],
             property_data['duree_pret']
         )

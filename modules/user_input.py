@@ -25,6 +25,27 @@ def get_positive_float(prompt):
             print("❌ Erreur : Veuillez entrer un nombre valide.")
 
 
+def get_non_negative_float(prompt):
+    """
+    Demande à l'utilisateur de saisir un nombre décimal positif ou nul.
+    
+    Args:
+        prompt (str): Message à afficher à l'utilisateur
+        
+    Returns:
+        float: Valeur saisie par l'utilisateur
+    """
+    while True:
+        try:
+            value = float(input(prompt))
+            if value < 0:
+                print("❌ Erreur : La valeur ne peut pas être négative.")
+                continue
+            return value
+        except ValueError:
+            print("❌ Erreur : Veuillez entrer un nombre valide.")
+
+
 def get_positive_int(prompt):
     """
     Demande à l'utilisateur de saisir un nombre entier positif.
@@ -81,6 +102,7 @@ def collect_property_data():
     
     # Informations sur le bien
     data['prix_achat'] = get_positive_float("Prix d'achat du bien (€) : ")
+    data['cout_renovation'] = get_non_negative_float("Coût de rénovation estimé (€, 0 si aucun) : ")
     data['surface'] = get_positive_float("Surface du bien (m²) : ")
     data['prix_moyen_m2'] = get_positive_float("Prix moyen au m² dans la ville/quartier (€/m²) : ")
     
@@ -106,10 +128,13 @@ def display_property_summary(data):
     Args:
         data (dict): Dictionnaire contenant les informations du bien
     """
+    cout_total = data['prix_achat'] + data['cout_renovation']
     print("\n" + "="*60)
     print("  RÉCAPITULATIF DES DONNÉES")
     print("="*60)
     print(f"Prix d'achat         : {data['prix_achat']:,.2f} €")
+    print(f"Coût rénovation      : {data['cout_renovation']:,.2f} €")
+    print(f"Coût total projet    : {cout_total:,.2f} €")
     print(f"Surface              : {data['surface']:.2f} m²")
     print(f"Prix au m²           : {data['prix_achat']/data['surface']:,.2f} €/m²")
     print(f"Prix moyen du marché : {data['prix_moyen_m2']:,.2f} €/m²")

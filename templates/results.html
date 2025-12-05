@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats - Rentabilité Immobilière</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --success-bg: #ecfdf5;
+            --warning: #f59e0b;
+            --warning-bg: #fffbeb;
+            --danger: #ef4444;
+            --danger-bg: #fef2f2;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .summary-item {
+            background: var(--bg);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .summary-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .summary-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .summary-value {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .price-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .price-badge.good {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .price-badge.bad {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .charges-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .charge-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .charge-item:last-child {
+            border-bottom: none;
+        }
+
+        .charge-item.total {
+            font-weight: 600;
+            border-top: 2px solid var(--border);
+            border-bottom: none;
+            padding-top: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .scenario-card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .scenario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .scenario-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .scenario-rate {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .loan-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .loan-detail {
+            font-size: 0.875rem;
+        }
+
+        .loan-detail-label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .loan-detail-value {
+            font-weight: 500;
+        }
+
+        .rent-result {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .rent-result-title {
+            font-size: 0.75rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .rent-result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .rent-result-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .rent-plus30 {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+        }
+
+        .rent-plus30 .rent-result-title,
+        .rent-plus30 .rent-result-value {
+            color: #047857;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .comparison-table th {
+            background: var(--bg);
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .comparison-table td {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card, .scenario-card {
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .scenario-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Résultats de l'analyse</h1>
+        </header>
+
+        <!-- Récapitulatif du bien -->
+        <div class="card">
+            <div class="card-title">🏠 Récapitulatif du bien</div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">Prix d'achat</div>
+                    <div class="summary-value">{{ "{:,.0f}".format(data.prix_achat).replace(",", " ") }} €</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Rénovation</div>
+                    <div class="summary-value">{{ "{:,.0f}".format(data.cout_renovation).replace(",", " ") }} €</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Surface</div>
+                    <div class="summary-value">{{ data.surface }} m²</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Capital total</div>
+                    <div class="summary-value">{{ "{:,.0f}".format(results.capital_total).replace(",", " ") }} €</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analyse du prix -->
+        <div class="card">
+            <div class="card-title">📍 Analyse du prix</div>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <div class="summary-label">Prix au m² du bien</div>
+                    <div class="summary-value">{{ "{:,.0f}".format(results.prix_analyse.prix_m2_bien).replace(",", " ") }} €</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Prix moyen marché</div>
+                    <div class="summary-value">{{ "{:,.0f}".format(results.prix_analyse.prix_m2_marche).replace(",", " ") }} €</div>
+                </div>
+                <div class="summary-item full-width">
+                    {% if results.prix_analyse.above_average %}
+                    <span class="price-badge bad">
+                        ⚠️ +{{ "{:.1f}".format(results.prix_analyse.pourcentage) }}% au-dessus du marché
+                    </span>
+                    {% else %}
+                    <span class="price-badge good">
+                        ✅ -{{ "{:.1f}".format(results.prix_analyse.pourcentage) }}% sous le marché
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Charges mensuelles -->
+        <div class="card">
+            <div class="card-title">💸 Charges mensuelles</div>
+            <div class="charges-list">
+                <div class="charge-item">
+                    <span>Électricité</span>
+                    <span>{{ "{:.2f}".format(results.charges.electricite) }} €</span>
+                </div>
+                <div class="charge-item">
+                    <span>Eau</span>
+                    <span>{{ "{:.2f}".format(results.charges.eau) }} €</span>
+                </div>
+                <div class="charge-item">
+                    <span>Ménage</span>
+                    <span>{{ "{:.2f}".format(results.charges.menage) }} €</span>
+                </div>
+                <div class="charge-item">
+                    <span>Provision travaux</span>
+                    <span>{{ "{:.2f}".format(results.charges.travaux) }} €</span>
+                </div>
+                <div class="charge-item">
+                    <span>Taxe foncière</span>
+                    <span>{{ "{:.2f}".format(results.charges.taxe_fonciere) }} €</span>
+                </div>
+                <div class="charge-item total">
+                    <span>TOTAL</span>
+                    <span>{{ "{:.2f}".format(results.charges.total) }} €</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scénarios de prêt -->
+        {% for duree, scenario in results.scenarios.items()|sort %}
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <span class="scenario-title">Prêt sur {{ duree }} ans</span>
+                <span class="scenario-rate">Taux : {{ scenario.taux_interet }}%</span>
+            </div>
+            
+            <div class="loan-details">
+                <div class="loan-detail">
+                    <div class="loan-detail-label">Mensualité prêt</div>
+                    <div class="loan-detail-value">{{ "{:,.2f}".format(scenario.mensualite).replace(",", " ") }} €</div>
+                </div>
+                <div class="loan-detail">
+                    <div class="loan-detail-label">Coût du crédit</div>
+                    <div class="loan-detail-value">{{ "{:,.0f}".format(scenario.cout_credit).replace(",", " ") }} €</div>
+                </div>
+            </div>
+            
+            <div class="rent-result">
+                <div class="rent-result-title">Loyer minimum (cashflow = 0)</div>
+                <div class="rent-result-value">{{ "{:,.2f}".format(scenario.loyer_minimum_equilibre).replace(",", " ") }} €</div>
+                <div class="rent-result-subtitle">Pour couvrir toutes les dépenses</div>
+            </div>
+            
+            <div class="rent-result rent-plus30">
+                <div class="rent-result-title">Loyer pour cashflow +30%</div>
+                <div class="rent-result-value">{{ "{:,.2f}".format(scenario.loyer_minimum_plus_30).replace(",", " ") }} €</div>
+                <div class="rent-result-subtitle">Pour générer {{ "{:,.2f}".format(scenario.loyer_minimum_plus_30 * 0.30).replace(",", " ") }} €/mois de marge</div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Tableau comparatif -->
+        <div class="card">
+            <div class="card-title">📈 Comparatif</div>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Durée</th>
+                        <th>Loyer équilibre</th>
+                        <th>Loyer +30%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for duree, scenario in results.scenarios.items()|sort %}
+                    <tr>
+                        <td><strong>{{ duree }} ans</strong></td>
+                        <td class="highlight">{{ "{:,.0f}".format(scenario.loyer_minimum_equilibre).replace(",", " ") }} €</td>
+                        <td class="highlight">{{ "{:,.0f}".format(scenario.loyer_minimum_plus_30).replace(",", " ") }} €</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/" class="btn btn-secondary">
+            ← Nouvelle analyse
+        </a>
+
+        <footer>
+            Calculateur de rentabilité immobilière v2.0
+        </footer>
+    </div>
+</body>
+</html>

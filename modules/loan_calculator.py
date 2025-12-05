@@ -1,7 +1,14 @@
 """
 Module de calcul du prêt immobilier.
 Calcule les mensualités et le coût total d'un prêt à financement 100%.
+Détermine automatiquement les durées de prêt optimales pour un cashflow positif.
 """
+
+# Taux du marché par durée de prêt
+TAUX_MARCHE = {
+    15: 3.4,  # Taux pour 15 ans
+    20: 3.6,  # Taux pour 20 ans
+}
 
 
 def calculate_monthly_payment(capital, taux_annuel, duree_annees):
@@ -76,8 +83,57 @@ def calculate_loan_details(prix_achat, cout_renovation, taux_interet, duree_pret
         'prix_achat': prix_achat,
         'cout_renovation': cout_renovation,
         'capital_emprunte': capital_total,
+        'taux_interet': taux_interet,
+        'duree_pret': duree_pret,
         'mensualite': mensualite,
         'cout_total': cout_total,
         'cout_credit': cout_credit,
         'nombre_mensualites': duree_pret * 12
     }
+
+
+def find_minimum_rent_for_durations(prix_achat, cout_renovation, charges_mensuelles, taxe_fonciere_mensuelle):
+    """
+    Calcule le loyer minimum nécessaire pour être en cashflow positif
+    pour chaque durée de prêt disponible (15 et 20 ans).
+    
+    Args:
+        prix_achat (float): Prix d'achat du bien (€)
+        cout_renovation (float): Coût des rénovations (€)
+        charges_mensuelles (float): Total des charges mensuelles (€)
+        taxe_fonciere_mensuelle (float): Taxe foncière mensuelle (€)
+        
+    Returns:
+        dict: Dictionnaire contenant les loyers minimums pour chaque durée
+    """
+    capital_total = prix_achat + cout_renovation
+    
+    results = {
+        'taux_marche': TAUX_MARCHE,
+        'scenarios': {}
+    }
+    
+    for duree in sorted(TAUX_MARCHE.keys()):
+        taux = TAUX_MARCHE[duree]
+        mensualite = calculate_monthly_payment(capital_total, taux, duree)
+        
+        # Loyer minimum = mensualité + charges + taxe foncière
+        loyer_minimum_equilibre = mensualite + charges_mensuelles + taxe_fonciere_mensuelle
+        
+        # Loyer pour cashflow +30% : loyer - dépenses = loyer * 0.30
+        # Donc : loyer * 0.70 = dépenses => loyer = dépenses / 0.70
+        depenses_totales = mensualite + charges_mensuelles + taxe_fonciere_mensuelle
+        loyer_minimum_plus_30 = depenses_totales / 0.70
+        
+        loan_details = calculate_loan_details(prix_achat, cout_renovation, taux, duree)
+        
+        results['scenarios'][duree] = {
+            **loan_details,
+            'loyer_minimum_equilibre': loyer_minimum_equilibre,
+            'loyer_minimum_plus_30': loyer_minimum_plus_30,
+            'charges_mensuelles': charges_mensuelles,
+            'taxe_fonciere_mensuelle': taxe_fonciere_mensuelle,
+            'depenses_hors_pret': charges_mensuelles + taxe_fonciere_mensuelle
+        }
+    
+    return results

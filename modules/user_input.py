@@ -109,13 +109,6 @@ def collect_property_data():
     # Charges et taxes
     data['taxe_fonciere_annuelle'] = get_positive_float("Taxe foncière annuelle (€) : ")
     
-    # Revenus
-    data['loyer_mensuel'] = get_positive_float("Loyer mensuel estimé (€) : ")
-    
-    # Financement
-    data['duree_pret'] = get_loan_duration()
-    data['taux_interet'] = get_positive_float("Taux d'intérêt annuel du prêt (%) : ")
-    
     print("\n✅ Données collectées avec succès !\n")
     
     return data
@@ -139,7 +132,4 @@ def display_property_summary(data):
     print(f"Prix au m²           : {data['prix_achat']/data['surface']:,.2f} €/m²")
     print(f"Prix moyen du marché : {data['prix_moyen_m2']:,.2f} €/m²")
     print(f"Taxe foncière        : {data['taxe_fonciere_annuelle']:,.2f} €/an")
-    print(f"Loyer mensuel        : {data['loyer_mensuel']:,.2f} €")
-    print(f"Durée du prêt        : {data['duree_pret']} ans")
-    print(f"Taux d'intérêt       : {data['taux_interet']:.2f} %")
     print("="*60 + "\n")
